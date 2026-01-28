@@ -1,0 +1,44 @@
+import 'dart:io';
+
+void main() {
+  // ====== KONSTANTA ======
+  const double hargaEspresso = 15000;
+  const double hargaLatte = 20000;
+  const double hargaTeh = 10000;
+  const double pajak = 0.10;
+
+  // ====== FINAL (timestamp saat program dijalankan) ======
+  final DateTime waktuCetak = DateTime.now();
+
+  // ====== INPUT ======
+  stdout.write("Masukkan jumlah gelas Espresso : ");
+  int jumlahEspresso = int.parse(stdin.readLineSync()!);
+
+  stdout.write("Masukkan jumlah gelas Latte     : ");
+  int jumlahLatte = int.parse(stdin.readLineSync()!);
+
+  stdout.write("Masukkan jumlah gelas Teh       : ");
+  int jumlahTeh = int.parse(stdin.readLineSync()!);
+
+  // ====== PERHITUNGAN ======
+  double subtotal = (jumlahEspresso * hargaEspresso) +
+      (jumlahLatte * hargaLatte) +
+      (jumlahTeh * hargaTeh);
+
+  double nilaiPajak = subtotal * pajak;
+  double totalAkhir = subtotal + nilaiPajak;
+
+  // ====== OUTPUT ======
+  print("\n========== STRUK KAFE KOPI KITA ==========");
+  print("Waktu Cetak : $waktuCetak\n");
+
+  print("Espresso  : $jumlahEspresso x Rp${hargaEspresso.toStringAsFixed(0)}");
+  print("Latte     : $jumlahLatte x Rp${hargaLatte.toStringAsFixed(0)}");
+  print("Teh       : $jumlahTeh x Rp${hargaTeh.toStringAsFixed(0)}");
+
+  print("------------------------------------------");
+  print("Subtotal  : Rp${subtotal.toStringAsFixed(0)}");
+  print("Pajak 10% : Rp${nilaiPajak.toStringAsFixed(0)}");
+  print("Total     : Rp${totalAkhir.toStringAsFixed(0)}");
+  print("==========================================");
+}
